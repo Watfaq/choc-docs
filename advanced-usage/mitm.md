@@ -1,13 +1,12 @@
 # MitM 以及 HTTP(S) Rewrite
 
 {% hint style="info" %}
-_此功能目前仍属于实验性功能，如配置后连接出现问题请暂时关闭该功能并通过[邮件](mailto:support@watfaq.com?subject=%5BMitM%20%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88%5D%E8%AF%B7%E6%8F%8F%E8%BF%B0%E4%BD%A0%E7%9A%84%E9%97%AE%E9%A2%98)或 [Telegram 群组](https://t.me/choc_chat)反馈。_
+_此功能目前仍属于实验性功能，如配置后连接出现问题请暂时关闭该功能并通过_[_邮件_](mailto:support@watfaq.com?subject=%5BMitM%20%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88%5D%E8%AF%B7%E6%8F%8F%E8%BF%B0%E4%BD%A0%E7%9A%84%E9%97%AE%E9%A2%98)_或_ [_Telegram 群组_](https://t.me/choc_chat)_反馈。_
 {% endhint %}
 
 {% hint style="info" %}
 _当前版本的 MitM 支持对 HTTP(S) 请求的 URL 进行匹配以及 URL Rewrite，后续版本可能会增加 Headers 匹配/改写、运行脚本等更多功能。_
 {% endhint %}
-
 
 ## 准备
 
@@ -31,14 +30,14 @@ _当前版本的 MitM 支持对 HTTP(S) 请求的 URL 进行匹配以及 URL Rew
 
 * macOS 参考：[https://support.apple.com/zh-cn/guide/keychain-access/kyca2686/mac](https://support.apple.com/zh-cn/guide/keychain-access/kyca2686/mac)
 * Linux/Windows 参考：
-    - 使用 cfssl 生成 PEM 格式证书和密钥：[https://rob-blackbourn.medium.com/how-to-use-cfssl-to-create-self-signed-certificates-d55f76ba5781](https://rob-blackbourn.medium.com/how-to-use-cfssl-to-create-self-signed-certificates-d55f76ba5781)
-    - 将 PEM 格式转换为 PFX：[https://stackoverflow.com/a/808742/1109167](https://stackoverflow.com/a/808742/1109167)
+  * 使用 cfssl 生成 PEM 格式证书和密钥：[https://rob-blackbourn.medium.com/how-to-use-cfssl-to-create-self-signed-certificates-d55f76ba5781](https://rob-blackbourn.medium.com/how-to-use-cfssl-to-create-self-signed-certificates-d55f76ba5781)
+  * 将 PEM 格式转换为 PFX：[https://stackoverflow.com/a/808742/1109167](https://stackoverflow.com/a/808742/1109167)
 
 > 对于大部分用户，您可能已有可用 CA 证书。如您有安全性顾虑，建议创建个人 CA 证书。
 
 将 P12 证书转换为 base64 编码：
 
-```console
+```
 $  base64 /path/to/your.p12
 
 ...
@@ -47,6 +46,7 @@ $  base64 /path/to/your.p12
 ```
 
 至此，应该已经准备好了：
+
 1. base64 编码的 p12 格式 CA 证书
 2. 该证书对应的密钥
 
@@ -54,7 +54,7 @@ $  base64 /path/to/your.p12
 
 上一步准备好的 pfx 证书发送到手机（通过邮件/AirDrop等方式并在手机中打开安装该证书。
 
-安装好后，进入系统设置，手动信任该证书。参考：[https://support.apple.com/zh-cn/HT204477#:~:text=If%20you%20want%20to%20turn,Mobile%20Device%20Management%20(MDM)](https://support.apple.com/zh-cn/HT204477#:~:text=If%20you%20want%20to%20turn,Mobile%20Device%20Management%20(MDM))
+安装好后，进入系统设置，手动信任该证书。参考：[https://support.apple.com/zh-cn/HT204477#:\~:text=If%20you%20want%20to%20turn,Mobile%20Device%20Management%20(MDM)](https://support.apple.com/zh-cn/HT204477)
 
 至此，准备工作结束。
 
@@ -110,31 +110,32 @@ rewrite:
 
 * regex：需要重写的请求 URL，支持[正则表达式](https://github.com/google/re2/wiki/Syntax)
 * match: `url` 表示匹配请求的 URL。
-    - 目前仅支持 `url` 一项，之后会新增
+  * 目前仅支持 `url` 一项，之后会新增
 * action：
-    - reject：直接关闭连接
-    - reject-image：修改该请求的响应，返回 1x1 像素大小的图片文件
-    - 自定义 status code：例如，200/404 等
-    - header：会替换请求 header 中的 Host 字段
+  * reject：直接关闭连接
+  * reject-image：修改该请求的响应，返回 1x1 像素大小的图片文件
+  * 自定义 status code：例如，200/404 等
+  * header：会替换请求 header 中的 Host 字段
 * target：仅当 action 设置为 3xx status code 时，会设置 Location header 为 target 值，实现 URL 重定向
-  - 可以使用正则表达式引用例如：
-    ```yaml
-    - regex: ^https?:\/\/(www.)?jd\.com\/(.*)
-      match: url
-      action: "302"
-      target: https://www.jd.com/$2
-    ```
-  - 关于正则表达式：[https://github.com/google/re2/wiki/Syntax](https://github.com/google/re2/wiki/Syntax)
+  *   可以使用正则表达式引用例如：
+
+      ```yaml
+      - regex: ^https?:\/\/(www.)?jd\.com\/(.*)
+        match: url
+        action: "302"
+        target: https://www.jd.com/$2
+      ```
+  * 关于正则表达式：[https://github.com/google/re2/wiki/Syntax](https://github.com/google/re2/wiki/Syntax)
 
 更多规则可**参考**，并更具实际使用场景做出调整：[https://raw.githubusercontent.com/Watfaq/choc-configs/main/samples/rewrite.yaml](https://raw.githubusercontent.com/Watfaq/choc-configs/main/samples/rewrite.yaml)
 
 ## 参考链接
 
-* [https://en.wikipedia.org/wiki/Certificate_authority](https://en.wikipedia.org/wiki/Certificate_authority)
-* [https://en.wikipedia.org/wiki/Man-in-the-middle_attack](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)
+* [https://en.wikipedia.org/wiki/Certificate\_authority](https://en.wikipedia.org/wiki/Certificate_authority)
+* [https://en.wikipedia.org/wiki/Man-in-the-middle\_attack](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)
 * [https://datatracker.ietf.org/doc/html/rfc7231#section-6](https://datatracker.ietf.org/doc/html/rfc7231#section-6)
 
----
+***
 
 如有疑问，可通过文章顶部邮件/Telegram 用户群组反馈。
 

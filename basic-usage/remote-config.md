@@ -13,15 +13,14 @@
 * choc://install-config?url=URL
 * clash://install-config?url=URL
 
-
 ## 下载远程配置
 
 1.  在 Choc 主页面，选中右上角的 `Tray` 图标
 
-    ![](../assets/config-tray.png)
+    <img src="../.gitbook/assets/config-tray.png" alt="" data-size="original">
 2.  在”输入配置文件下载地址“中填写您的提供商提供的订阅链接
 
-    ![](../assets/config-download.png)
+    <img src="../.gitbook/assets/config-download (1).png" alt="" data-size="original">
 3.  在配置文件列表中选中您下载的配置
 
-    ![](../assets/config-downloaded.png)
+    <img src="../.gitbook/assets/config-downloaded (1).png" alt="" data-size="original">
